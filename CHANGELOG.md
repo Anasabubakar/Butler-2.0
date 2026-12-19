@@ -4,6 +4,8 @@ What changed in each release. Newest first. The format follows [Keep a Changelog
 
 ## Unreleased
 
+- Fixed saved links and previews cutting off titles and descriptions at apostrophes or quotation marks.
+
 ## v0.4.0 (2026-11-06)
 
 Butler comes to Windows, acts on what's on your screen, drafts replies right in the chat box, signs in to connections with OAuth, and finally talks like a real conversation.
