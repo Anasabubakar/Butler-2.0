@@ -35,13 +35,11 @@ function decode(s: string): string {
 }
 
 export function metaTag(html: string, key: string): string | null {
-  const re = new RegExp(
-    `<meta[^>]+(?:property|name)=["']${key}["'][^>]*content=["']([^"']*)["']` +
-      `|<meta[^>]+content=["']([^"']*)["'][^>]*(?:property|name)=["']${key}["']`,
-    "i",
-  );
+  const content = `content=("[^"<]*"|'[^'<]*')`;
+  const field = `(?:property|name)=["']${key}["']`;
+  const re = new RegExp(`<meta[^>]+${field}[^>]*${content}|<meta[^>]+${content}[^>]*${field}`, "i");
   const m = html.match(re);
-  const v = m?.[1] ?? m?.[2];
+  const v = (m?.[1] ?? m?.[2])?.slice(1, -1);
   return v ? decode(v) : null;
 }
 

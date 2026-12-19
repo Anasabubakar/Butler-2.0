@@ -64,3 +64,13 @@ test("pageText keeps what the page says and drops scripts, menus and tags", () =
   assert.equal(pageText(html), "Twenty CRM An open source CRM & AI agents.");
   assert.equal(pageText("<body>" + "word ".repeat(2000) + "</body>")!.length, 3000);
 });
+
+test("parseHtmlMeta keeps apostrophes in double-quoted titles", () => {
+  const html = `<meta property="og:title" content="Butler's tips &amp; tricks">`;
+  assert.equal(parseHtmlMeta(html).title, "Butler's tips & tricks");
+});
+
+test("parseHtmlMeta keeps double quotes when single-quoted content comes first", () => {
+  const html = `<meta content='Choose "Save" to continue' name="description">`;
+  assert.equal(parseHtmlMeta(html).description, 'Choose "Save" to continue');
+});
