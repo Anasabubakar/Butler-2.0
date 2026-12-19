@@ -1,5 +1,13 @@
 # Contributing to Butler
 
+## Start here
+
+Help someone save an item on one device and reliably find it on another. [Pick a task](ROADMAP.md) and leave a short comment describing your approach. [@Anasabubakar](https://github.com/Anasabubakar) maintains this repository, reviews proposals and handles releases. For a larger change, agree on scope in an issue before writing code.
+
+Fork [Butler 2.0](https://github.com/Anasabubakar/Butler-2.0), clone your fork and create a branch from the latest `main`. Open a focused pull request against `Anasabubakar/Butler-2.0:main`. Include the issue number, what changed, test results and any checks you couldn't run. Documentation changes can be verified by following the instructions and checking the links.
+
+Use example links and test accounts. Remove saved content, session cookies, bot tokens and private hostnames. Follow [SECURITY.md](SECURITY.md) for private reports.
+
 Thanks for helping. Butler is a small project, so the rules are short.
 
 ## Ways to help

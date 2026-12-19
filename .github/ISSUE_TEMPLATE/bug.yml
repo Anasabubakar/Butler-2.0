@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a reproducible problem in Butler 2.0
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "For security problems see SECURITY.md. Use example links and test accounts. Remove saved content, session cookies, bot tokens and private hostnames."
+  - type: textarea
+    id: environment
+    attributes:
+      label: Version and environment
+      description: "Client version, device, server version and sync state. Include the release or commit."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Use the smallest example you can share.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true

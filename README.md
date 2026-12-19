@@ -33,7 +33,7 @@
   <a href="#-features"><b>Features</b></a> ·
   <a href="#-screenshots"><b>Screenshots</b></a> ·
   <a href="docs/self-hosting.md"><b>Self-hosting guide</b></a> ·
-  <a href="#-roadmap"><b>Roadmap</b></a> ·
+  <a href="ROADMAP.md"><b>Contributor roadmap</b></a> ·
   <a href="CONTRIBUTING.md"><b>Contributing</b></a>
 </p>
 
@@ -251,6 +251,18 @@ flowchart LR
 - [ ] Sign in to MCP servers with OAuth
 
 Ideas and votes are welcome in [Issues](https://github.com/Anasabubakar/Butler-2.0/issues).
+
+## 🤝 Pick your first contribution
+
+Help someone save an item on one device and reliably find it on another.
+
+| Experience | A place to start |
+| --- | --- |
+| Beginner | [Document an Android share-to-search walkthrough](https://github.com/Anasabubakar/Butler-2.0/issues/100) |
+| Intermediate | [Test share handling with Unicode titles](https://github.com/Anasabubakar/Butler-2.0/issues/104) |
+| Advanced | [Make repeated transfer delivery safe to retry](https://github.com/Anasabubakar/Butler-2.0/issues/109) |
+
+Check the issue is open, leave a comment and follow the [contributor guide](CONTRIBUTING.md). See [all ten starting points](ROADMAP.md) or [browse open issues](https://github.com/Anasabubakar/Butler-2.0/issues).
 
 ## 🤝 Contributing
 

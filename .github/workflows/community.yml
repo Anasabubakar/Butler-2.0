@@ -1,0 +1,29 @@
+name: Community
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  docs:
+    name: Contributor links
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check project entry points and local roadmap links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          paths = 'README.md LICENSE CONTRIBUTING.md ROADMAP.md SECURITY.md CODE_OF_CONDUCT.md .github/pull_request_template.md .github/ISSUE_TEMPLATE/bug.yml .github/ISSUE_TEMPLATE/feature.md'.split()
+          for path in paths:
+              if not Path(path).is_file() or not Path(path).stat().st_size:
+                  raise SystemExit(f'Missing or empty: {path}')
+          for target in re.findall(r'\]\(([^)#]+)', Path('ROADMAP.md').read_text()):
+              if not target.startswith('https://') and not Path(target).exists():
+                  raise SystemExit(f'Broken roadmap link: {target}')
+          PY
